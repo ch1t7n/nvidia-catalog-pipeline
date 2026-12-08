@@ -1,6 +1,6 @@
 # NVIDIA Marketplace: datasheet → catalog → demo agent
 
-A Rapidflare FDE take-home: a deterministic Python pipeline that turns 20 NVIDIA Jetson / IGX and partner-system datasheet PDFs into **one Excel product catalog**. Every value in it can be traced to its datasheet and page. The catalog then powers a demo agent for the prospect, NVIDIA Marketplace.
+A deterministic Python pipeline that turns 20 NVIDIA Jetson / IGX and partner-system datasheet PDFs into **one Excel product catalog**. Every value in it can be traced to its datasheet and page. The catalog then powers a demo agent for the prospect, NVIDIA Marketplace.
 
 **No LLM or ML model runs inside the pipeline.** PDFs go in, Excel comes out, with only rules in between. The only third-party libraries it imports are `pdfplumber` (PDF text and tables) and `openpyxl` (Excel).
 
