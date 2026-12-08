@@ -78,7 +78,7 @@ def products_table(products: list[Product], fields: list[Field]):
     cols = [c for f in fields for c in wide_columns(f)] + PROVENANCE_COLS
     rows = []
     for p in products:
-        pages = sorted({r["source_page"] for r in p.spec_rows if r["source_page"]})
+        pages = sorted({r["source_page"] for r in p.spec_rows if isinstance(r["source_page"], int)})
         row = {c: p.values.get(c) for c in cols}
         row.update(source_file=p.source_file, source_pages=", ".join(map(str, pages)),
                    spec_rows_extracted=sum(1 for r in p.spec_rows if r["extraction_method"] in ("ruled-table", "text-fallback")),

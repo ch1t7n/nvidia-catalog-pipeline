@@ -204,7 +204,7 @@ def normalize(ds: RawDatasheet) -> Product:
     elif fn_maker:
         prov = Provenance(ds.source_file, None, None, "(filename)", ds.source_file, "derived", "derived: filename prefix before product name")
         p.set("manufacturer", fn_maker, prov)
-        p.spec_rows.append(_spec_row(p, "Derived", "Manufacturer", ds.source_file, "manufacturer", fn_maker, None, None, "", None, None, "derived", prov.status))
+        p.spec_rows.append(_spec_row(p, "Derived", "Manufacturer", ds.source_file, "manufacturer", fn_maker, None, None, "", "filename", None, "derived", prov.status))
     else:
         p.flags.append(("warning", "manufacturer", "manufacturer not printed and not derivable from filename", None))
 
@@ -219,7 +219,7 @@ def normalize(ds: RawDatasheet) -> Product:
     p.set("product_category", cat, Provenance(ds.source_file, src.page if src else None, src.row if src else None,
                                               "Device Type" if src else "(none)", src.raw if src else "", "derived", rule))
     p.spec_rows.append(_spec_row(p, "Derived", "Product Category", src.raw if src else "", "product_category", cat, None, None, "",
-                                 src.page if src else None, src.row if src else None, "derived", rule))
+                                 src.page if src else "derived (no Device Type row)", src.row if src else None, "derived", rule))
 
     # --- summary facts (regex over the free-text paragraph) -------------------
     for col, rx in SUMMARY_PATTERNS.items():

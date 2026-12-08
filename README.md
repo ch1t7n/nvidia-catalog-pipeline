@@ -13,7 +13,7 @@ A Rapidflare FDE take-home: a deterministic Python pipeline that turns 20 NVIDIA
 | [`agent/answer_key.py`](agent/answer_key.py) | Computes the correct answer to each demo query from the CSV, to check the agent against |
 | [`tools/verify_catalog.py`](tools/verify_catalog.py) | **Independent check.** Re-reads the PDFs with a different library (poppler) and checks every catalog cell's value, file and page |
 
-Result on the 20 PDFs: **20 products · 99 columns · 466 printed spec rows captured (all of them) · 566 provenance rows in `Specs` · 29 QA flags · 73 tests passing · independent verifier: 1,545 checks, 0 mismatches.**
+Result on the 20 PDFs: **20 products · 99 columns · 466 printed spec rows captured (all of them) · 575 provenance rows in `Specs` · 29 QA flags · 73 tests passing · independent verifier: 1,545 checks, 0 mismatches.**
 
 ---
 
@@ -32,6 +32,8 @@ pytest -q                                      # 73 tests
 python tools/verify_catalog.py                 # independent check of every cell against the PDFs (needs poppler's pdftotext)
 python agent/answer_key.py                     # ground truth for the demo queries
 ```
+
+**Reviewing without the PDFs?** The PDFs are not in this repo, so with no `datasheets/` folder `pytest` runs the 66 tests that check the committed catalog in `output/` and skips the 7 that re-read the PDFs (each skip says why). The committed `output/nvidia_marketplace_catalog.xlsx` is the pipeline output to review. To run everything, put the 20 PDFs in `datasheets/`, or point the tests elsewhere with `DATASHEETS_DIR=/path/to/pdfs pytest -q`.
 
 A run takes about 5 seconds and writes everything under `output/`. It was re-run from a fresh virtual environment with only the pinned requirements, and produced byte-identical CSVs and agent file; only the timestamp in the `Read_Me` sheet changes between runs.
 
@@ -81,7 +83,7 @@ Nothing printed is dropped. Every table row lands in `Specs`, even if a future a
 
 **`Products`: wide, one row per product (20 × 99).** This is what filtering and comparing need: *temp_min ≤ −20 AND can_bus AND poe*. Numbers are stored as numbers, ranges are split into `_min` / `_max`, `Yes` becomes TRUE, and units live in the column name and the dictionary, not in the cell. Hovering over any cell shows a comment with its **source file, page, row, and the exact printed text**. A blank cell means *not stated*, never *no*.
 
-**`Specs`: long, one row per fact (566 rows).** Columns: `product_id, spec_type, attribute (as printed), value_raw (as printed), column, value, value_min, value_max, unit, source_file, source_page, source_row, extraction_method, parse_status`. This is the lossless source of truth and the audit trail. Derived values (product_id, category, module links, summary regexes) are also here, with the rule that produced them.
+**`Specs`: long, one row per fact (575 rows).** Columns: `product_id, spec_type, attribute (as printed), value_raw (as printed), column, value, value_min, value_max, unit, source_file, source_page, source_row, extraction_method, parse_status`. This is the lossless source of truth and the audit trail. Every row has a `source_page`. Derived values are also here, with the rule that produced them in `parse_status`: product category, module links, summary-regex facts, and the manufacturer for NVIDIA sheets. Their `source_page` is the page of the row they were derived from, or `filename` / `derived (no Device Type row)` when no printed row exists. (`product_id` is a slug of the Title row.)
 
 **`QA_Flags`: things to know before trusting a value.** Each flag has a severity, a check name, the product, a detail and the page. **`Data_Dictionary`**: each column's meaning, unit, the printed attribute it maps from, how many products have it, its coverage per product category, and **`applies_to`**.
 

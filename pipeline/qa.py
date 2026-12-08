@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from .normalize import DASH, NUM, Product, Provenance, to_number
+from .normalize import DASH, NUM, Product, Provenance, _spec_row, to_number
 
 SOM = "System-on-Module"
 
@@ -32,17 +32,21 @@ def link_modules(products: list[Product]) -> None:
             hit = soms.get(_key(mod))
             src = p.prov["compute_module"]
             if hit:
-                p.set("linked_module_id", hit.pid, Provenance(p.source_file, src.page, src.row, src.attribute, src.raw,
-                                                               "derived", "derived: Compute Modules matched a catalog SoM by name"))
+                rule = "derived: Compute Modules matched a catalog SoM by name"
+                p.set("linked_module_id", hit.pid, Provenance(p.source_file, src.page, src.row, src.attribute, src.raw, "derived", rule))
+                p.spec_rows.append(_spec_row(p, "Derived", "Linked catalog module", src.raw, "linked_module_id", hit.pid,
+                                             None, None, "", src.page, src.row, "derived", rule))
             else:
                 p.flags.append(("info", "module-link", f"compute module '{mod}' is not one of the catalog's datasheets", src.page))
         if v.get("product_category") != SOM and v.get("module_family"):
             fam = by_family.get(_key(v["module_family"]), [])
             if fam:
                 src = p.prov["module_family"]
-                p.set("catalog_modules_in_family", ", ".join(m.pid for m in fam),
-                      Provenance(p.source_file, src.page, src.row, src.attribute, src.raw, "derived",
-                                 "derived: catalog SoMs with the same Compute Module Family"))
+                rule = "derived: catalog SoMs with the same Compute Module Family"
+                val = ", ".join(m.pid for m in fam)
+                p.set("catalog_modules_in_family", val, Provenance(p.source_file, src.page, src.row, src.attribute, src.raw, "derived", rule))
+                p.spec_rows.append(_spec_row(p, "Derived", "Catalog modules in family", src.raw, "catalog_modules_in_family", val,
+                                             None, None, "", src.page, src.row, "derived", rule))
 
 
 # ---------------------------------------------------------------------------

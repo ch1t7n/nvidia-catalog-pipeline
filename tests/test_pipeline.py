@@ -25,17 +25,25 @@ from pipeline.schema import ATTRIBUTE_MAP
 from run_pipeline import build
 
 DATA = Path(os.environ.get("DATASHEETS_DIR", "datasheets"))
-pytestmark = pytest.mark.skipif(not any(DATA.glob("*.pdf")), reason=f"no PDFs in {DATA}")
+HAVE_PDFS = any(DATA.glob("*.pdf"))
+# Tests that re-read the PDFs skip without them; the rest then check the committed catalog in output/.
+needs_pdfs = pytest.mark.skipif(not HAVE_PDFS, reason=f"no PDFs in {DATA}: checking the committed catalog only")
+COMMITTED = Path(__file__).resolve().parents[1] / "output" / "nvidia_marketplace_catalog.xlsx"
 SPEC_TYPE_RE = re.compile(r"^\s*(Power|Memory|Compute|Thermal|Identity|Mechanical|Performance|Compatibility|I/O|Storage|"
                           r"Software|Ecosystem|Compliance|Connectivity|Environmental|Application)\s{2,}")
 
 
 @pytest.fixture(scope="session")
 def catalog(tmp_path_factory):
-    out = tmp_path_factory.mktemp("out") / "catalog.xlsx"
-    build(DATA, out, quiet=True)
-    products = {r["product_id"]: r for r in csv.DictReader(open(out.with_name("catalog_products.csv")))}
-    specs = list(csv.DictReader(open(out.with_name("catalog_specs.csv"))))
+    """A fresh build from the PDFs when they are present; otherwise the catalog committed in output/."""
+    if HAVE_PDFS:
+        out = tmp_path_factory.mktemp("out") / "catalog.xlsx"
+        build(DATA, out, quiet=True)
+    else:
+        out = COMMITTED
+    stem = out.with_name(out.stem)
+    products = {r["product_id"]: r for r in csv.DictReader(open(f"{stem}_products.csv"))}
+    specs = list(csv.DictReader(open(f"{stem}_specs.csv")))
     return out, products, specs
 
 
@@ -66,6 +74,7 @@ def in_order(needle: str, haystack: str, window: int = 8) -> bool:
 
 # 1 + 2 -----------------------------------------------------------------------
 @pytest.mark.skipif(shutil.which("pdftotext") is None, reason="pdftotext not installed")
+@needs_pdfs
 def test_every_printed_row_is_captured_and_verbatim(catalog):
     _, _, specs = catalog
     for pdf in sorted(DATA.glob("*.pdf")):
@@ -79,6 +88,7 @@ def test_every_printed_row_is_captured_and_verbatim(catalog):
 
 
 @pytest.mark.skipif(shutil.which("pdftotext") is None, reason="pdftotext not installed")
+@needs_pdfs
 def test_source_page_is_correct(catalog):
     _, _, specs = catalog
     for s in specs:
@@ -90,6 +100,7 @@ def test_source_page_is_correct(catalog):
 
 
 
+@needs_pdfs
 def test_text_fallback_matches_ruled_tables():
     """If a datasheet came without ruling lines, the word-position fallback must give the same rows."""
     import pdfplumber
@@ -167,6 +178,7 @@ def test_golden_values(catalog, pid, col, expected):
     assert products[pid][col] == expected
 
 
+@needs_pdfs
 def test_twenty_products_one_row_each(catalog):
     _, products, _ = catalog
     assert len(products) == len(list(DATA.glob("*.pdf")))
@@ -209,6 +221,7 @@ def test_parser_flags_unit_mismatch():
 
 
 # 6 ---------------------------------------------------------------------------
+@needs_pdfs
 def test_deterministic(catalog, tmp_path):
     out, _, _ = catalog
     out2 = tmp_path / "catalog.xlsx"
@@ -220,6 +233,7 @@ def test_deterministic(catalog, tmp_path):
 
 
 # 7 ---------------------------------------------------------------------------
+@needs_pdfs
 def test_bad_pdf_is_reported_not_fatal(tmp_path):
     """A corrupt PDF must not stop the run: it is logged, flagged in QA_Flags, and the exit code is 1."""
     import run_pipeline
@@ -244,6 +258,7 @@ def test_missing_input_folder_exits_2(tmp_path):
 
 # 8 ---------------------------------------------------------------------------
 @pytest.mark.skipif(shutil.which("pdftotext") is None, reason="pdftotext not installed")
+@needs_pdfs
 def test_independent_verifier_finds_no_discrepancies(catalog):
     """tools/verify_catalog.py re-reads the PDFs with poppler (not pdfplumber) and checks every cell."""
     out, _, _ = catalog
