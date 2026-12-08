@@ -1,0 +1,30 @@
+severity,check,product_id,detail,source_file,source_page
+warning,system-vs-module,neousys-nru-120s,"ai_tops = 22 but its module nvidia-jetson-agx-xavier-32gb lists 32 (basis: system 'INT8 TOPS (dense)', module 'not printed')",Neousys_NRU_120S_datasheet.pdf,2
+warning,tops-includes-dgpu,nvidia-igx-orin-700,ai_tops=1705 may include an optional discrete GPU (summary mentions dGPU); do not compare it with module-only TOPS,NVIDIA_IGX_Orin_700_datasheet.pdf,1
+info,comparability,(catalog),"ai_tops mixes bases across products (printed bases: ['INT8 TOPS (dense)', 'INT8 TOPS (sparse, Base)']; most sheets print none). Compare TOPS only within a family; use fp32_tflops for a like-for-like figure.",,
+info,coverage,(catalog),"15/20 products have no printed lifecycle status: ai-blox-blox-mx1010-1, nvidia-igx-orin-700, nvidia-igx-t5000, nvidia-igx-thor-developer-kit-mini, nvidia-jetson-agx-orin-32gb, nvidia-jetson-agx-orin-64gb, nvidia-jetson-agx-orin-industrial, nvidia-jetson-agx-thor-t5000, nvidia-jetson-agx-xavier-32gb, nvidia-jetson-nano, nvidia-jetson-orin-nx-16gb, nvidia-jetson-orin-nano-8gb, nvidia-jetson-orin-nano-super-developer-kit, nvidia-jetson-t4000, nvidia-jetson-xavier-nx-16gb",,
+info,coverage,(catalog),"5/20 products have no printed TOPS figure: ai-blox-blox-mx1010-1, nvidia-igx-t5000, nvidia-igx-thor-developer-kit-mini, nvidia-jetson-nano, nvidia-jetson-tx2",,
+info,coverage,(catalog),1/20 products have no printed memory: ai-blox-blox-mx1010-1,,
+info,form-factor,nvidia-igx-thor-developer-kit-mini,"Developer Kit lists form factor '699-pin B2B (100x87mm)' — likely the module's, not the kit's",NVIDIA_IGX_Thor_Developer_Kit_Mini_datasheet.pdf,1
+info,form-factor,nvidia-jetson-orin-nano-super-developer-kit,"Developer Kit lists form factor '260-pin SO-DIMM (69.6x45mm)' — likely the module's, not the kit's",NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf,1
+info,module-link,aetina-aib-mn33-s1,compute module 'Jetson Orin NX 8GB' is not one of the catalog's datasheets,Aetina_AIB_MN33_S1_datasheet.pdf,2
+info,same-value,ai-blox-blox-mx1010-1,shock and vibration rating are the identical text 'EN 60068-2-6/EN 60068-2-27',AI_Blox_Blox_MX1010_1_datasheet.pdf,1
+info,summary-vs-table,nvidia-jetson-orin-nano-8gb,"summary power (W) '7–25W' is the Super-mode value; table base value is (7, 15)",NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf,1
+info,summary-vs-table,nvidia-jetson-orin-nano-8gb,summary memory bandwidth (GB/s) '102 GB/s' is the Super-mode value; table base value is 68,NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf,1
+info,summary-vs-table,nvidia-jetson-orin-nx-16gb,"summary power (W) '10–40W' is the Super-mode value; table base value is (10, 25)",NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf,1
+info,system-vs-module,aetina-aib-mn33-s1,memory 8 GB matches no catalog module in family 'Jetson Orin NX' (catalog has [16] GB): likely a module variant without a datasheet here,Aetina_AIB_MN33_S1_datasheet.pdf,1
+info,system-vs-module,vecow-eac-2100,memory 8 GB matches no catalog module in family 'Jetson Xavier NX' (catalog has [16] GB): likely a module variant without a datasheet here,Vecow_EAC_2100_datasheet.pdf,1
+info,thermal-caveat,seeed-studio-recomputer-industrial-j2012,fanless but operating temp condition says 'Requires airflow',Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,1
+info,tops-basis,aetina-aib-mn33-s1,"ai_tops=70 has no printed basis (INT8/FP8/FP4, sparse/dense)",Aetina_AIB_MN33_S1_datasheet.pdf,2
+info,tops-basis,nvidia-igx-orin-700,"ai_tops=1705 has no printed basis (INT8/FP8/FP4, sparse/dense)",NVIDIA_IGX_Orin_700_datasheet.pdf,1
+info,tops-basis,nvidia-jetson-agx-orin-64gb,"ai_tops=275 has no printed basis (INT8/FP8/FP4, sparse/dense); summary wording: 'INT8 TOPS (sparse)'",NVIDIA_Jetson_AGX_Orin_64GB_datasheet.pdf,1
+info,tops-basis,nvidia-jetson-agx-orin-industrial,"ai_tops=248 has no printed basis (INT8/FP8/FP4, sparse/dense); summary wording: 'INT8 TOPS'",NVIDIA_Jetson_AGX_Orin_Industrial_datasheet.pdf,1
+info,tops-basis,nvidia-jetson-agx-thor-t5000,"ai_tops=1035 has no printed basis (INT8/FP8/FP4, sparse/dense)",NVIDIA_Jetson_AGX_Thor_T5000_datasheet.pdf,1
+info,tops-basis,nvidia-jetson-agx-xavier-32gb,"ai_tops=32 has no printed basis (INT8/FP8/FP4, sparse/dense); summary wording: 'INT8 TOPS'",NVIDIA_Jetson_AGX_Xavier_32GB_datasheet.pdf,1
+info,tops-basis,nvidia-jetson-orin-nano-8gb,"ai_tops=40 has no printed basis (INT8/FP8/FP4, sparse/dense); summary wording: 'INT8 TOPS (Super mode)'",NVIDIA_Jetson_Orin_Nano_8GB_datasheet.pdf,1
+info,tops-basis,nvidia-jetson-orin-nano-super-developer-kit,"ai_tops=40 has no printed basis (INT8/FP8/FP4, sparse/dense)",NVIDIA_Jetson_Orin_Nano_Super_Developer_Kit_datasheet.pdf,1
+info,tops-basis,nvidia-jetson-orin-nx-16gb,"ai_tops=100 has no printed basis (INT8/FP8/FP4, sparse/dense); summary wording: 'INT8 TOPS (Super mode)'",NVIDIA_Jetson_Orin_NX_16GB_datasheet.pdf,1
+info,tops-basis,nvidia-jetson-t4000,"ai_tops=600 has no printed basis (INT8/FP8/FP4, sparse/dense)",NVIDIA_Jetson_T4000_datasheet.pdf,1
+info,tops-basis,nvidia-jetson-xavier-nx-16gb,"ai_tops=21 has no printed basis (INT8/FP8/FP4, sparse/dense); summary wording: 'INT8 TOPS'",NVIDIA_Jetson_Xavier_NX_16GB_datasheet.pdf,1
+info,tops-basis,seeed-studio-recomputer-industrial-j2012,"ai_tops=21 has no printed basis (INT8/FP8/FP4, sparse/dense)",Seeed_Studio_reComputer_Industrial_J2012_datasheet.pdf,2
+info,tops-basis,vecow-eac-2100,"ai_tops=21 has no printed basis (INT8/FP8/FP4, sparse/dense)",Vecow_EAC_2100_datasheet.pdf,2

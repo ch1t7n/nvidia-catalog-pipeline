@@ -1,0 +1,4 @@
+# Runtime (pinned to the versions the committed catalog was generated and tested with; Python 3.10–3.13)
+pdfplumber==0.11.10
+pdfminer.six==20260107
+openpyxl==3.1.5

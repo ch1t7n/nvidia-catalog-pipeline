@@ -1,0 +1,12 @@
+# source PDFs are not committed (see README: put fde-datasheets.zip contents in ./datasheets)
+datasheets/
+*.zip
+# not part of the repo: the Demo Pack is submitted separately; private notes
+demo-pack/
+_private/
+# tooling
+.DS_Store
+__pycache__/
+.pytest_cache/
+.venv/
+~$*.xlsx
